@@ -1,0 +1,34 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: assemble
+        run: gradle assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdz-agent-apk
+          path: app/build/outputs/apk/debug/*.apk
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v2.5-deanon -y >/dev/null 2>&1 || true
+          gh release create v2.5-deanon app/build/outputs/apk/debug/*.apk \
+            --title "ЦДЗ решатор v2.5-deanon" \
+            --notes "Первая версия с реальным API МЭШ/плеера ЦДЗ и полными JSONL-логами"
