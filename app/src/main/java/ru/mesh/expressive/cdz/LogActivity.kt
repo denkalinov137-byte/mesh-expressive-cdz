@@ -21,7 +21,7 @@ class LogActivity : Activity() {
 
     private val tick = object : Runnable {
         override fun run() {
-            val text = CdzCtx.of(this).log.pretty()
+            val text = CdzCtx.of(this@LogActivity).log.pretty()
             if (body.text.toString() != text) {
                 val child = scroll.getChildAt(0)
                 val atBottom = child.bottom - (scroll.height + scroll.scrollY) < 120
@@ -62,7 +62,7 @@ class LogActivity : Activity() {
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         setContentView(root)
-        body.text = CdzCtx.of(this).log.pretty()
+        body.text = CdzCtx.of(this@LogActivity).log.pretty()
         h.post(tick)
     }
 
@@ -72,7 +72,7 @@ class LogActivity : Activity() {
     }
 
     private fun share() {
-        val f = CdzCtx.of(this).log.file
+        val f = CdzCtx.of(this@LogActivity).log.file
         val uri = runCatching {
             androidx.core.content.FileProvider.getUriForFile(this, "$packageName.fileprovider", f)
         }.getOrNull() ?: return
