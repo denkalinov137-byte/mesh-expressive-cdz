@@ -17,12 +17,9 @@ jobs:
           java-version: '17'
       - name: Assemble debug APK
         run: bash ./gradlew assembleDebug --no-daemon --stacktrace
-
       - name: Publish APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete mesh-cdz -y >/dev/null 2>&1 || true
-          gh release create mesh-cdz app/build/outputs/apk/debug/*.apk \
-            --title "ÐÐ­Ð¨ Expressive + Ð¦ÐÐ ÑÐµÑÐ°ÑÐ¾Ñ" \
-            --notes "Ð¤Ð¾ÑÐº mesh_expressive ÑÐ¾ Ð²ÑÑÑÐ¾ÐµÐ½Ð½ÑÐ¼ ÑÐµÑÐ°ÑÐµÐ»ÐµÐ¼ Ð¦ÐÐ: WebView, ÐÐ, Ð¾ÑÐ¿ÑÐ°Ð²ÐºÐ° Ð¾ÑÐ²ÐµÑÐ¾Ð², ÑÐ°ÑÑÐµÐºÑÐµÑÐ¸Ð²Ð°Ð½Ð¸Ðµ ÑÐµÐ¹ÑÐ¸Ð½Ð³Ð°"
+          gh release create mesh-cdz app/build/outputs/apk/debug/*.apk --title MESH-Expressive-CDZ-Solver --notes Fork-with-CDZ-solver
