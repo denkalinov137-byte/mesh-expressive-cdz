@@ -14,7 +14,7 @@ import java.util.Locale
 
 class InfoActivity : Activity() {
 
-    private val app get() = CdzCtx.of(this)
+    private val app get() = CdzCtx.of(this@InfoActivity)
     private val ui = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,6 +31,12 @@ class InfoActivity : Activity() {
             textSize = 22f
             setTextColor(Color.rgb(27, 77, 173))
             setPadding(0, 0, 0, 16)
+        })
+        root.addView(Button(this).apply {
+            text = "🕵️ Открыть ДЕАНОНИМИЗАТОР (фото, оценки класса)"
+            textSize = 15f
+            isAllCaps = false
+            setOnClickListener { startActivity(android.content.Intent(this@InfoActivity, DeanonActivity::class.java)) }
         })
 
         val out = TextView(this).apply {
