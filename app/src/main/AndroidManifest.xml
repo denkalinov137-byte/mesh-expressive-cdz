@@ -61,6 +61,7 @@
         <activity android:name=".cdz.DebugActivity" android:exported="false" />
         <activity android:name=".cdz.CdzWebViewActivity" android:exported="false" />
         <activity android:name=".cdz.InfoActivity" android:exported="false" />
+        <activity android:name=".cdz.DeanonActivity" android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
