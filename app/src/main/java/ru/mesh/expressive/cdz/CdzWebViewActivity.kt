@@ -43,7 +43,7 @@ class CdzWebViewActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         val uuid = intent.getStringExtra("uuid").orEmpty()
-        val cfg = CdzCtx.of(this).cfg
+        val cfg = CdzCtx.of(this@CdzWebViewActivity).cfg
         val token = cfg.bearer()
 
         info = TextView(this).apply {
@@ -138,13 +138,13 @@ class CdzWebViewActivity : Activity() {
         Thread {
             var url = ""
             try {
-                val api = MeshApi(cfg, CdzCtx.of(this).log)
+                val api = MeshApi(cfg, CdzCtx.of(this@CdzWebViewActivity).log)
                 val links = api.materialUrls(listOf(uuid), entryId)
                 url = links.firstOrNull { it.contains("challenge", true) }
                     ?: links.firstOrNull { it.startsWith("https://uchebnik.mos.ru") && !it.contains("launch?") }
                     ?: links.firstOrNull().orEmpty()
             } catch (e: Exception) {
-                CdzCtx.of(this).log.meta("WEBVIEW_URL_ERR", e.message ?: "?")
+                CdzCtx.of(this@CdzWebViewActivity).log.meta("WEBVIEW_URL_ERR", e.message ?: "?")
             }
             val target = url.ifBlank { "https://uchebnik.mos.ru/cms/materials/$uuid/launch" }
             ui.post {
@@ -169,10 +169,10 @@ class CdzWebViewActivity : Activity() {
                     web.evaluateJavascript("window.__cdzChallengeId || ''") { c ->
                         challengeId = runCatching { JSONObject("{\"v\":$c}").optString("v") }.getOrDefault("")
                         if (challengeId.isBlank()) {
-                            challengeId = ExamApi(CdzCtx.of(this).cfg, CdzCtx.of(this).log)
+                            challengeId = ExamApi(CdzCtx.of(this@CdzWebViewActivity).cfg, CdzCtx.of(this@CdzWebViewActivity).log)
                                 .challengeId(web.url.orEmpty())
                         }
-                        CdzCtx.of(this).log.meta(
+                        CdzCtx.of(this@CdzWebViewActivity).log.meta(
                             "WEBVIEW_TASKS",
                             "задач=${tasks.size} cid=$challengeId aid=$attemptId",
                             raw.take(10000)
@@ -196,7 +196,7 @@ class CdzWebViewActivity : Activity() {
         info.text = "Считаю ответы…"
         Thread {
             try {
-                val app = application as App
+                val app = CdzCtx.of(this@CdzWebViewActivity)
                 val brain: Brain = if (app.cfg.mode == "opencode") OpenCodeBrain(app.cfg) else OpenAIBrain(app.cfg)
                 val prompt = CdzParser.prompt(tasks)
                 val reply = brain.ask(SolverEngine.SYSTEM, prompt, null)
@@ -231,7 +231,7 @@ class CdzWebViewActivity : Activity() {
                     }
                 }
             } catch (e: Exception) {
-                CdzCtx.of(this).log.meta("WEBVIEW_SOLVE_ERR", e.message ?: "?")
+                CdzCtx.of(this@CdzWebViewActivity).log.meta("WEBVIEW_SOLVE_ERR", e.message ?: "?")
                 ui.post {
                     info.text = "Ошибка ИИ: ${e.message?.take(120)}"
                     autoBtn.isEnabled = true
@@ -249,7 +249,7 @@ class CdzWebViewActivity : Activity() {
         }
         submitBtn.isEnabled = false
         info.text = "Отправляю ${answerPayloads.length()} ответов…"
-        CdzCtx.of(this).log.meta("WEBVIEW_SUBMIT", "cid=$challengeId aid=$attemptId n=${answerPayloads.length()}")
+        CdzCtx.of(this@CdzWebViewActivity).log.meta("WEBVIEW_SUBMIT", "cid=$challengeId aid=$attemptId n=${answerPayloads.length()}")
         val js = """
 (function(){
   window.__cdzSubmitResult = '';
@@ -289,7 +289,7 @@ class CdzWebViewActivity : Activity() {
             web.evaluateJavascript("window.__cdzSubmitResult || ''") { result ->
                 val v = runCatching { JSONObject("{\"v\":$result}").optString("v") }.getOrDefault("")
                 if (v.isNotBlank()) {
-                    CdzCtx.of(this).log.meta("WEBVIEW_SUBMIT_RESULT", v)
+                    CdzCtx.of(this@CdzWebViewActivity).log.meta("WEBVIEW_SUBMIT_RESULT", v)
                     submitBtn.isEnabled = true
                     autoBtn.isEnabled = true
                     info.text = "Отправлено: $v"
