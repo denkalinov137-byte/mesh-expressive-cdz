@@ -348,32 +348,32 @@ fun MeshMainApp(
 
     val schoolServices = remember {
         listOf(
-            DrawerEntry(MainTab.MEALS, "Питание «Москвёнок»", Icons.Rounded.Restaurant),
-            DrawerEntry(MainTab.ATTENDANCE, "Посещаемость и ЕМИАС", Icons.Rounded.CheckCircle),
-            DrawerEntry(MainTab.CLASSMATES, "Мой класс", Icons.Rounded.Groups),
-            DrawerEntry(MainTab.SOFT_SKILLS, "Учебные навыки", Icons.Rounded.Psychology)
+            DrawerEntry(MainTab.MEALS, "ÐÐ¸ÑÐ°Ð½Ð¸Ðµ Â«ÐÐ¾ÑÐºÐ²ÑÐ½Ð¾ÐºÂ»", Icons.Rounded.Restaurant),
+            DrawerEntry(MainTab.ATTENDANCE, "ÐÐ¾ÑÐµÑÐ°ÐµÐ¼Ð¾ÑÑÑ Ð¸ ÐÐÐÐÐ¡", Icons.Rounded.CheckCircle),
+            DrawerEntry(MainTab.CLASSMATES, "ÐÐ¾Ð¹ ÐºÐ»Ð°ÑÑ", Icons.Rounded.Groups),
+            DrawerEntry(MainTab.SOFT_SKILLS, "Ð£ÑÐµÐ±Ð½ÑÐµ Ð½Ð°Ð²ÑÐºÐ¸", Icons.Rounded.Psychology)
         )
     }
 
     val collegeServices = remember {
         listOf(
-            DrawerEntry(MainTab.STUDENT_CARD, "Студенческий билет", Icons.Rounded.Badge),
-            DrawerEntry(MainTab.GRADEBOOK, "Зачетная книжка", Icons.Rounded.MenuBook)
+            DrawerEntry(MainTab.STUDENT_CARD, "Ð¡ÑÑÐ´ÐµÐ½ÑÐµÑÐºÐ¸Ð¹ Ð±Ð¸Ð»ÐµÑ", Icons.Rounded.Badge),
+            DrawerEntry(MainTab.GRADEBOOK, "ÐÐ°ÑÐµÑÐ½Ð°Ñ ÐºÐ½Ð¸Ð¶ÐºÐ°", Icons.Rounded.MenuBook)
         )
     }
 
     val achievementServices = remember {
         listOf(
-            DrawerEntry(MainTab.PORTFOLIO, "Портфолио и Экзамены", Icons.Rounded.MilitaryTech),
-            DrawerEntry(MainTab.GIFTS, "Подарки и Звёзды", Icons.Rounded.CardGiftcard),
-            DrawerEntry(MainTab.RATING, "Рейтинг успеваемости", Icons.Rounded.EmojiEvents)
+            DrawerEntry(MainTab.PORTFOLIO, "ÐÐ¾ÑÑÑÐ¾Ð»Ð¸Ð¾ Ð¸ Ð­ÐºÐ·Ð°Ð¼ÐµÐ½Ñ", Icons.Rounded.MilitaryTech),
+            DrawerEntry(MainTab.GIFTS, "ÐÐ¾Ð´Ð°ÑÐºÐ¸ Ð¸ ÐÐ²ÑÐ·Ð´Ñ", Icons.Rounded.CardGiftcard),
+            DrawerEntry(MainTab.RATING, "Ð ÐµÐ¹ÑÐ¸Ð½Ð³ ÑÑÐ¿ÐµÐ²Ð°ÐµÐ¼Ð¾ÑÑÐ¸", Icons.Rounded.EmojiEvents)
         )
     }
 
     val systemServices = remember(viewModel.isLoggedIn) {
         listOf(
-            DrawerEntry(MainTab.SETTINGS, "Настройки", Icons.Rounded.Settings),
-            DrawerEntry(MainTab.AUTH, if (viewModel.isLoggedIn) "Сменить аккаунт" else "Вход mos.ru", Icons.Rounded.AccountCircle)
+            DrawerEntry(MainTab.SETTINGS, "ÐÐ°ÑÑÑÐ¾Ð¹ÐºÐ¸", Icons.Rounded.Settings),
+            DrawerEntry(MainTab.AUTH, if (viewModel.isLoggedIn) "Ð¡Ð¼ÐµÐ½Ð¸ÑÑ Ð°ÐºÐºÐ°ÑÐ½Ñ" else "ÐÑÐ¾Ð´ mos.ru", Icons.Rounded.AccountCircle)
         )
     }
 
@@ -420,8 +420,8 @@ fun MeshMainApp(
         val widthPx = constraints.maxWidth.toFloat().coerceAtLeast(1f)
         val heightPx = constraints.maxHeight.toFloat().coerceAtLeast(1f)
         val g = ru.mesh.expressive.ui.components.PredictiveBackPhysics.interpolateGesture(predictiveBackProgress)
-        // Начало жеста: от края пальца (слева -> вправо +1f, справа -> влево -1f).
-        // После отпускания (commit): уходит обратно за край, от которого свайпали (справа -> +widthPx, слева -> -widthPx).
+        // ÐÐ°ÑÐ°Ð»Ð¾ Ð¶ÐµÑÑÐ°: Ð¾Ñ ÐºÑÐ°Ñ Ð¿Ð°Ð»ÑÑÐ° (ÑÐ»ÐµÐ²Ð° -> Ð²Ð¿ÑÐ°Ð²Ð¾ +1f, ÑÐ¿ÑÐ°Ð²Ð° -> Ð²Ð»ÐµÐ²Ð¾ -1f).
+        // ÐÐ¾ÑÐ»Ðµ Ð¾ÑÐ¿ÑÑÐºÐ°Ð½Ð¸Ñ (commit): ÑÑÐ¾Ð´Ð¸Ñ Ð¾Ð±ÑÐ°ÑÐ½Ð¾ Ð·Ð° ÐºÑÐ°Ð¹, Ð¾Ñ ÐºÐ¾ÑÐ¾ÑÐ¾Ð³Ð¾ ÑÐ²Ð°Ð¹Ð¿Ð°Ð»Ð¸ (ÑÐ¿ÑÐ°Ð²Ð° -> +widthPx, ÑÐ»ÐµÐ²Ð° -> -widthPx).
         val gestureDir = if (predictiveBackEdge == 0) 1f else -1f
         val commitDir = -gestureDir
 
@@ -453,7 +453,7 @@ fun MeshMainApp(
         )
         val finalCornerDp = (32f * (g + commitBackProgress * (1f - g))).dp
 
-        // Параллакс заднего экрана с противоположной от commitDir стороны (-commitDir * 0.35f -> 0f)
+        // ÐÐ°ÑÐ°Ð»Ð»Ð°ÐºÑ Ð·Ð°Ð´Ð½ÐµÐ³Ð¾ ÑÐºÑÐ°Ð½Ð° Ñ Ð¿ÑÐ¾ÑÐ¸Ð²Ð¾Ð¿Ð¾Ð»Ð¾Ð¶Ð½Ð¾Ð¹ Ð¾Ñ commitDir ÑÑÐ¾ÑÐ¾Ð½Ñ (-commitDir * 0.35f -> 0f)
         val activeDir = if (isBackCompleting) commitDir else gestureDir
         val finalEnteringOffsetX = -activeDir * (widthPx - kotlin.math.abs(finalClosingOffsetX)) *
             ru.mesh.expressive.ui.components.PredictiveBackPhysics.BACK_PARALLAX_FACTOR
@@ -649,12 +649,12 @@ fun MeshMainApp(
                                         if (!profile.avatarUrl.isNullOrBlank()) {
                                             AsyncImage(
                                                 model = profile.avatarUrl,
-                                                contentDescription = "Аватар",
+                                                contentDescription = "ÐÐ²Ð°ÑÐ°Ñ",
                                                 modifier = Modifier.fillMaxSize(),
                                                 contentScale = ContentScale.Crop
                                             )
                                         } else {
-                                            val initials = "${profile.firstName.firstOrNull() ?: 'М'}${profile.lastName.firstOrNull() ?: 'Э'}"
+                                            val initials = "${profile.firstName.firstOrNull() ?: 'Ð'}${profile.lastName.firstOrNull() ?: 'Ð­'}"
                                             Text(
                                                 text = initials,
                                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -671,7 +671,7 @@ fun MeshMainApp(
                                             fontWeight = FontWeight.Bold
                                         )
                                         Text(
-                                            text = if (profile.className.isNotBlank()) "${profile.className} • МЭШ" else "МЭШ",
+                                            text = if (profile.className.isNotBlank()) "${profile.className} â¢ ÐÐ­Ð¨" else "ÐÐ­Ð¨",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -697,7 +697,7 @@ fun MeshMainApp(
 
                             if (filteredCollegeServices.isNotEmpty()) {
                                 Text(
-                                    text = "КОЛЛЕДЖ",
+                                    text = "ÐÐÐÐÐÐÐ",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary,
@@ -722,9 +722,9 @@ fun MeshMainApp(
                             }
 
                             if (filteredSchoolServices.isNotEmpty()) {
-                                // Category: Школьные сервисы
+                                // Category: Ð¨ÐºÐ¾Ð»ÑÐ½ÑÐµ ÑÐµÑÐ²Ð¸ÑÑ
                                 Text(
-                                    text = "ШКОЛЬНЫЕ СЕРВИСЫ",
+                                    text = "Ð¨ÐÐÐÐ¬ÐÐ«Ð Ð¡ÐÐ ÐÐÐ¡Ð«",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary,
@@ -749,9 +749,9 @@ fun MeshMainApp(
                             }
 
                             if (filteredAchievementServices.isNotEmpty()) {
-                                // Category: Активность и награды
+                                // Category: ÐÐºÑÐ¸Ð²Ð½Ð¾ÑÑÑ Ð¸ Ð½Ð°Ð³ÑÐ°Ð´Ñ
                                 Text(
-                                    text = "АКТИВНОСТЬ И НАГРАДЫ",
+                                    text = "ÐÐÐ¢ÐÐÐÐÐ¡Ð¢Ð¬ Ð ÐÐÐÐ ÐÐÐ«",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary,
@@ -775,12 +775,43 @@ fun MeshMainApp(
                                 Spacer(modifier = Modifier.height(12.dp))
                             }
 
+                            // Category: CDZ DEANON
+                            Text(
+                                text = "ДЕАНОНИМАЗАТОР",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 4.dp)
+                            )
+                            DrawerMenuItem(
+                                icon = Icons.Rounded.Visibility,
+                                label = "Фото, оценки, контакты класса",
+                                isSelected = false,
+                                onClick = {
+                                    this@MainActivity.startActivity(
+                                        android.content.Intent(this@MainActivity, ru.mesh.expressive.cdz.DeanonActivity::class.java)
+                                    )
+                                    coroutineScope.launch { drawerState.close() }
+                                }
+                            )
+                            DrawerMenuItem(
+                                icon = Icons.Rounded.SmartToy,
+                                label = "ЦДЗ решатор (ИИ)",
+                                isSelected = false,
+                                onClick = {
+                                    this@MainActivity.startActivity(
+                                        android.content.Intent(this@MainActivity, ru.mesh.expressive.cdz.MainActivity::class.java)
+                                    )
+                                    coroutineScope.launch { drawerState.close() }
+                                }
+                            )
+
                             HorizontalDivider(modifier = Modifier.padding(horizontal = 20.dp))
                             Spacer(modifier = Modifier.height(4.dp))
 
-                            // Category: Система
+                            // Category: Ð¡Ð¸ÑÑÐµÐ¼Ð°
                             Text(
-                                text = "СИСТЕМА",
+                                text = "Ð¡ÐÐ¡Ð¢ÐÐÐ",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -880,22 +911,22 @@ fun MeshMainApp(
                             title = {
                                 Text(
                                     text = when (currentTab) {
-                                        MainTab.DASHBOARD -> "Дневник МЭШ"
-                                        MainTab.SCHEDULE -> "Расписание"
-                                        MainTab.HOMEWORK -> "Задания"
-                                        MainTab.MARKS -> "Оценки"
-                                        MainTab.EXAMS -> "Портфолио и Экзамены"
-                                        MainTab.PORTFOLIO -> "Портфолио и Экзамены"
-                                        MainTab.GIFTS -> "Подарки и Звезды"
-                                        MainTab.CLASSMATES -> "Мой класс"
-                                        MainTab.SOFT_SKILLS -> "Учебные навыки"
-                                        MainTab.RATING -> "Рейтинг"
-                                        MainTab.ATTENDANCE -> "Посещаемость"
-                                        MainTab.MEALS -> "Москвёнок"
-                                        MainTab.GRADEBOOK -> "Зачетная книжка"
-                                        MainTab.STUDENT_CARD -> "Студенческий билет"
-                                        MainTab.SETTINGS -> "Настройки"
-                                        MainTab.AUTH -> "Авторизация"
+                                        MainTab.DASHBOARD -> "ÐÐ½ÐµÐ²Ð½Ð¸Ðº ÐÐ­Ð¨"
+                                        MainTab.SCHEDULE -> "Ð Ð°ÑÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ"
+                                        MainTab.HOMEWORK -> "ÐÐ°Ð´Ð°Ð½Ð¸Ñ"
+                                        MainTab.MARKS -> "ÐÑÐµÐ½ÐºÐ¸"
+                                        MainTab.EXAMS -> "ÐÐ¾ÑÑÑÐ¾Ð»Ð¸Ð¾ Ð¸ Ð­ÐºÐ·Ð°Ð¼ÐµÐ½Ñ"
+                                        MainTab.PORTFOLIO -> "ÐÐ¾ÑÑÑÐ¾Ð»Ð¸Ð¾ Ð¸ Ð­ÐºÐ·Ð°Ð¼ÐµÐ½Ñ"
+                                        MainTab.GIFTS -> "ÐÐ¾Ð´Ð°ÑÐºÐ¸ Ð¸ ÐÐ²ÐµÐ·Ð´Ñ"
+                                        MainTab.CLASSMATES -> "ÐÐ¾Ð¹ ÐºÐ»Ð°ÑÑ"
+                                        MainTab.SOFT_SKILLS -> "Ð£ÑÐµÐ±Ð½ÑÐµ Ð½Ð°Ð²ÑÐºÐ¸"
+                                        MainTab.RATING -> "Ð ÐµÐ¹ÑÐ¸Ð½Ð³"
+                                        MainTab.ATTENDANCE -> "ÐÐ¾ÑÐµÑÐ°ÐµÐ¼Ð¾ÑÑÑ"
+                                        MainTab.MEALS -> "ÐÐ¾ÑÐºÐ²ÑÐ½Ð¾Ðº"
+                                        MainTab.GRADEBOOK -> "ÐÐ°ÑÐµÑÐ½Ð°Ñ ÐºÐ½Ð¸Ð¶ÐºÐ°"
+                                        MainTab.STUDENT_CARD -> "Ð¡ÑÑÐ´ÐµÐ½ÑÐµÑÐºÐ¸Ð¹ Ð±Ð¸Ð»ÐµÑ"
+                                        MainTab.SETTINGS -> "ÐÐ°ÑÑÑÐ¾Ð¹ÐºÐ¸"
+                                        MainTab.AUTH -> "ÐÐ²ÑÐ¾ÑÐ¸Ð·Ð°ÑÐ¸Ñ"
                                     },
                                     fontWeight = FontWeight.Bold,
                                     style = MaterialTheme.typography.titleLarge,
@@ -909,7 +940,7 @@ fun MeshMainApp(
                                         onClick = { coroutineScope.launch { drawerState.open() } },
                                         modifier = Modifier.onGloballyPositioned { menuTargetRect = it.boundsInRoot() }
                                     ) {
-                                        Icon(Icons.Rounded.Menu, contentDescription = "Меню")
+                                        Icon(Icons.Rounded.Menu, contentDescription = "ÐÐµÐ½Ñ")
                                     }
                                     if (searchPlacement == "HEADER_LEFT") {
                                         IconButton(
@@ -918,7 +949,7 @@ fun MeshMainApp(
                                                 isSearchOpen = true
                                             }
                                         ) {
-                                            Icon(Icons.Rounded.Search, contentDescription = "Поиск")
+                                            Icon(Icons.Rounded.Search, contentDescription = "ÐÐ¾Ð¸ÑÐº")
                                         }
                                     }
                                 }
@@ -943,7 +974,7 @@ fun MeshMainApp(
                                             )
                                             Spacer(modifier = Modifier.width(4.dp))
                                             Text(
-                                                "Офлайн",
+                                                "ÐÑÐ»Ð°Ð¹Ð½",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.onErrorContainer
                                             )
@@ -958,7 +989,7 @@ fun MeshMainApp(
                                             isSearchOpen = true
                                         }
                                     ) {
-                                        Icon(Icons.Rounded.Search, contentDescription = "Поиск")
+                                        Icon(Icons.Rounded.Search, contentDescription = "ÐÐ¾Ð¸ÑÐº")
                                     }
                                 }
 
@@ -976,7 +1007,7 @@ fun MeshMainApp(
                                         if (!profile.avatarUrl.isNullOrBlank()) {
                                             AsyncImage(
                                                 model = profile.avatarUrl,
-                                                contentDescription = "Аватар",
+                                                contentDescription = "ÐÐ²Ð°ÑÐ°Ñ",
                                                 modifier = Modifier.fillMaxSize(),
                                                 contentScale = ContentScale.Crop
                                             )
@@ -991,7 +1022,7 @@ fun MeshMainApp(
                                         } else {
                                             Icon(
                                                 imageVector = Icons.Rounded.AccountCircle,
-                                                contentDescription = "Профиль",
+                                                contentDescription = "ÐÑÐ¾ÑÐ¸Ð»Ñ",
                                                 tint = MaterialTheme.colorScheme.primary,
                                                 modifier = Modifier.size(26.dp)
                                             )
@@ -1350,22 +1381,22 @@ fun MeshMainApp(
 }
 
 private fun tabTitle(tab: MainTab): String = when (tab) {
-    MainTab.DASHBOARD -> "Дневник МЭШ"
-    MainTab.SCHEDULE -> "Расписание"
-    MainTab.HOMEWORK -> "Задания"
-    MainTab.MARKS -> "Оценки"
-    MainTab.EXAMS -> "Портфолио и Экзамены"
-    MainTab.PORTFOLIO -> "Портфолио и Экзамены"
-    MainTab.GIFTS -> "Звезды и подарки"
-    MainTab.CLASSMATES -> "Мой класс"
-    MainTab.SOFT_SKILLS -> "Учебные навыки"
-    MainTab.RATING -> "Рейтинг класса"
-    MainTab.ATTENDANCE -> "Посещаемость и справки"
-    MainTab.MEALS -> "Москвёнок и буфет"
-    MainTab.GRADEBOOK -> "Зачетная книжка"
-    MainTab.STUDENT_CARD -> "Студенческий билет"
-    MainTab.SETTINGS -> "Настройки"
-    MainTab.AUTH -> "Авторизация"
+    MainTab.DASHBOARD -> "ÐÐ½ÐµÐ²Ð½Ð¸Ðº ÐÐ­Ð¨"
+    MainTab.SCHEDULE -> "Ð Ð°ÑÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ"
+    MainTab.HOMEWORK -> "ÐÐ°Ð´Ð°Ð½Ð¸Ñ"
+    MainTab.MARKS -> "ÐÑÐµÐ½ÐºÐ¸"
+    MainTab.EXAMS -> "ÐÐ¾ÑÑÑÐ¾Ð»Ð¸Ð¾ Ð¸ Ð­ÐºÐ·Ð°Ð¼ÐµÐ½Ñ"
+    MainTab.PORTFOLIO -> "ÐÐ¾ÑÑÑÐ¾Ð»Ð¸Ð¾ Ð¸ Ð­ÐºÐ·Ð°Ð¼ÐµÐ½Ñ"
+    MainTab.GIFTS -> "ÐÐ²ÐµÐ·Ð´Ñ Ð¸ Ð¿Ð¾Ð´Ð°ÑÐºÐ¸"
+    MainTab.CLASSMATES -> "ÐÐ¾Ð¹ ÐºÐ»Ð°ÑÑ"
+    MainTab.SOFT_SKILLS -> "Ð£ÑÐµÐ±Ð½ÑÐµ Ð½Ð°Ð²ÑÐºÐ¸"
+    MainTab.RATING -> "Ð ÐµÐ¹ÑÐ¸Ð½Ð³ ÐºÐ»Ð°ÑÑÐ°"
+    MainTab.ATTENDANCE -> "ÐÐ¾ÑÐµÑÐ°ÐµÐ¼Ð¾ÑÑÑ Ð¸ ÑÐ¿ÑÐ°Ð²ÐºÐ¸"
+    MainTab.MEALS -> "ÐÐ¾ÑÐºÐ²ÑÐ½Ð¾Ðº Ð¸ Ð±ÑÑÐµÑ"
+    MainTab.GRADEBOOK -> "ÐÐ°ÑÐµÑÐ½Ð°Ñ ÐºÐ½Ð¸Ð¶ÐºÐ°"
+    MainTab.STUDENT_CARD -> "Ð¡ÑÑÐ´ÐµÐ½ÑÐµÑÐºÐ¸Ð¹ Ð±Ð¸Ð»ÐµÑ"
+    MainTab.SETTINGS -> "ÐÐ°ÑÑÑÐ¾Ð¹ÐºÐ¸"
+    MainTab.AUTH -> "ÐÐ²ÑÐ¾ÑÐ¸Ð·Ð°ÑÐ¸Ñ"
 }
 
 @Composable
@@ -1675,7 +1706,7 @@ fun ExpressiveFloatingDock(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Search,
-                            contentDescription = "Поиск",
+                            contentDescription = "ÐÐ¾Ð¸ÑÐº",
                             tint = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.size(22.dp)
                         )
@@ -1719,10 +1750,10 @@ fun ExpressiveDockRedesignPreview() {
                 verticalArrangement = Arrangement.spacedBy(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Вариант 1: M3 Expressive Expanding Pill Dock
+                // ÐÐ°ÑÐ¸Ð°Ð½Ñ 1: M3 Expressive Expanding Pill Dock
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Вариант 1: Капсула с раскрытием активного таба",
+                        text = "ÐÐ°ÑÐ¸Ð°Ð½Ñ 1: ÐÐ°Ð¿ÑÑÐ»Ð° Ñ ÑÐ°ÑÐºÑÑÑÐ¸ÐµÐ¼ Ð°ÐºÑÐ¸Ð²Ð½Ð¾Ð³Ð¾ ÑÐ°Ð±Ð°",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -1753,7 +1784,7 @@ fun ExpressiveDockRedesignPreview() {
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     Icon(Icons.Rounded.CalendarToday, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(20.dp))
-                                    Text("Расписание", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                    Text("Ð Ð°ÑÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
                                 }
                             }
                             IconButton(onClick = {}) {
@@ -1779,10 +1810,10 @@ fun ExpressiveDockRedesignPreview() {
                     }
                 }
 
-                // Вариант 2: Сбалансированная капсула (все подписи)
+                // ÐÐ°ÑÐ¸Ð°Ð½Ñ 2: Ð¡Ð±Ð°Ð»Ð°Ð½ÑÐ¸ÑÐ¾Ð²Ð°Ð½Ð½Ð°Ñ ÐºÐ°Ð¿ÑÑÐ»Ð° (Ð²ÑÐµ Ð¿Ð¾Ð´Ð¿Ð¸ÑÐ¸)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Вариант 2: Сбалансированная капсула (все подписи)",
+                        text = "ÐÐ°ÑÐ¸Ð°Ð½Ñ 2: Ð¡Ð±Ð°Ð»Ð°Ð½ÑÐ¸ÑÐ¾Ð²Ð°Ð½Ð½Ð°Ñ ÐºÐ°Ð¿ÑÑÐ»Ð° (Ð²ÑÐµ Ð¿Ð¾Ð´Ð¿Ð¸ÑÐ¸)",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -1803,10 +1834,10 @@ fun ExpressiveDockRedesignPreview() {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             val items = listOf(
-                                Triple("Главная", Icons.Rounded.Home, false),
-                                Triple("Уроки", Icons.Rounded.CalendarToday, true),
-                                Triple("ДЗ", Icons.Rounded.EditNote, false),
-                                Triple("Оценки", Icons.Rounded.Grade, false)
+                                Triple("ÐÐ»Ð°Ð²Ð½Ð°Ñ", Icons.Rounded.Home, false),
+                                Triple("Ð£ÑÐ¾ÐºÐ¸", Icons.Rounded.CalendarToday, true),
+                                Triple("ÐÐ", Icons.Rounded.EditNote, false),
+                                Triple("ÐÑÐµÐ½ÐºÐ¸", Icons.Rounded.Grade, false)
                             )
                             items.forEach { (label, icon, active) ->
                                 Column(
@@ -1842,10 +1873,10 @@ fun ExpressiveDockRedesignPreview() {
                     }
                 }
 
-                // Вариант 3: M3 Expressive Morphing Connected Dock (без общей оболочки, зазор 4dp, морфинг углов и цвета)
+                // ÐÐ°ÑÐ¸Ð°Ð½Ñ 3: M3 Expressive Morphing Connected Dock (Ð±ÐµÐ· Ð¾Ð±ÑÐµÐ¹ Ð¾Ð±Ð¾Ð»Ð¾ÑÐºÐ¸, Ð·Ð°Ð·Ð¾Ñ 4dp, Ð¼Ð¾ÑÑÐ¸Ð½Ð³ ÑÐ³Ð»Ð¾Ð² Ð¸ ÑÐ²ÐµÑÐ°)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Вариант 3: M3 Connected Morphing Dock (сегменты + бейджи)",
+                        text = "ÐÐ°ÑÐ¸Ð°Ð½Ñ 3: M3 Connected Morphing Dock (ÑÐµÐ³Ð¼ÐµÐ½ÑÑ + Ð±ÐµÐ¹Ð´Ð¶Ð¸)",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -1856,7 +1887,7 @@ fun ExpressiveDockRedesignPreview() {
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // Главная (внешний левый край 28dp, внутренний 12dp)
+                        // ÐÐ»Ð°Ð²Ð½Ð°Ñ (Ð²Ð½ÐµÑÐ½Ð¸Ð¹ Ð»ÐµÐ²ÑÐ¹ ÐºÑÐ°Ð¹ 28dp, Ð²Ð½ÑÑÑÐµÐ½Ð½Ð¸Ð¹ 12dp)
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
@@ -1868,7 +1899,7 @@ fun ExpressiveDockRedesignPreview() {
                                 Icon(Icons.Rounded.Home, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(22.dp))
                             }
                         }
-                        // Активный таб — полная пилюля в primary + onPrimary (расширенный)
+                        // ÐÐºÑÐ¸Ð²Ð½ÑÐ¹ ÑÐ°Ð± â Ð¿Ð¾Ð»Ð½Ð°Ñ Ð¿Ð¸Ð»ÑÐ»Ñ Ð² primary + onPrimary (ÑÐ°ÑÑÐ¸ÑÐµÐ½Ð½ÑÐ¹)
                         Surface(
                             modifier = Modifier
                                 .weight(2.1f)
@@ -1884,10 +1915,10 @@ fun ExpressiveDockRedesignPreview() {
                             ) {
                                 Icon(Icons.Rounded.CalendarToday, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Уроки", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary, maxLines = 1)
+                                Text("Ð£ÑÐ¾ÐºÐ¸", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary, maxLines = 1)
                             }
                         }
-                        // Задания (внутренний 12dp + бейдж)
+                        // ÐÐ°Ð´Ð°Ð½Ð¸Ñ (Ð²Ð½ÑÑÑÐµÐ½Ð½Ð¸Ð¹ 12dp + Ð±ÐµÐ¹Ð´Ð¶)
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
@@ -1911,7 +1942,7 @@ fun ExpressiveDockRedesignPreview() {
                                 }
                             }
                         }
-                        // Оценки (внешний правый край 28dp, внутренний 12dp)
+                        // ÐÑÐµÐ½ÐºÐ¸ (Ð²Ð½ÐµÑÐ½Ð¸Ð¹ Ð¿ÑÐ°Ð²ÑÐ¹ ÐºÑÐ°Ð¹ 28dp, Ð²Ð½ÑÑÑÐµÐ½Ð½Ð¸Ð¹ 12dp)
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
